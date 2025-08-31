@@ -1,46 +1,127 @@
-# Getting Started with Create React App
+# Mindbox Todo App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Тестовое задание Frontend intern в Mindbox - ToDo-приложение для управления списком дел.
 
-## Available Scripts
+## Описание
 
-In the project directory, you can run:
+Приложение позволяет:
 
-### `npm start`
+- Добавлять новые задачи
+- Отмечать задачи как выполненные
+- Удалять задачи
+- Фильтровать задачи (Все, Активные, Завершенные)
+- Очищать завершенные задачи
+- Отслеживать количество оставшихся задач
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Технологии
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **TypeScript** - типизированный JavaScript
+- **React** - библиотека для создания пользовательских интерфейсов
+- **React Hooks** - функциональные компоненты с состоянием
+- **Styled Components** - CSS-in-JS библиотека для стилизации
+- **Testing Library** - библиотека для тестирования React компонентов
 
-### `npm test`
+## Установка и запуск
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. Установите зависимости:
 
-### `npm run build`
+```bash
+npm install
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. Запустите приложение:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Приложение откроется в браузере по адресу [http://localhost:3000](http://localhost:3000).
 
-### `npm run eject`
+## Тестирование
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Запустите тесты:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm test
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Запустите тесты один раз:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm test -- --watchAll=false
+```
 
-## Learn More
+## Сборка для продакшена
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Соберите приложение для продакшена:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run build
+```
+
+## Структура проекта
+
+```
+src/
+├── components/           # React компоненты
+│   ├── TodoApp.tsx     # Главный компонент приложения
+│   ├── TodoInput.tsx   # Поле ввода новых задач
+│   ├── TodoList.tsx    # Список задач
+│   ├── TodoItem.tsx    # Отдельная задача
+│   ├── TodoFooter.tsx  # Футер с фильтрами и счетчиком
+│   └── __tests__/      # Тесты компонентов
+├── types/               # TypeScript типы
+│   └── Todo.ts         # Типы для задач и фильтров
+└── App.tsx             # Корневой компонент
+```
+
+## Функциональность
+
+### Добавление задач
+
+- Введите текст в поле "What needs to be done?"
+- Нажмите Enter для добавления задачи
+
+### Управление задачами
+
+- Кликните на чекбокс для отметки задачи как выполненной
+- Кликните на кнопку "×" для удаления задачи
+
+### Фильтрация
+
+- **All** - показать все задачи
+- **Active** - показать только активные задачи
+- **Completed** - показать только завершенные задачи
+
+### Очистка
+
+- Кнопка "Clear completed" удаляет все завершенные задачи
+
+## Тесты
+
+Приложение покрыто тестами для всех основных компонентов:
+
+- ✅ TodoApp - основной функционал
+- ✅ TodoInput - ввод новых задач
+- ✅ TodoItem - отображение отдельной задачи
+- ✅ TodoList - список задач
+- ✅ TodoFooter - фильтры и счетчик
+
+Все тесты проходят успешно (36/36).
+
+## Деплой
+
+Приложение готово к деплою на:
+
+- GitHub Pages
+- Vercel
+- Netlify
+- И другие платформы
+
+Для деплоя выполните:
+
+```bash
+npm run build
+```
+
+И загрузите содержимое папки `build` на выбранную платформу.
